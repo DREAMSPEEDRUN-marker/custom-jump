@@ -1,10 +1,15 @@
 
-#include <switch.h>
-#include <SDL.h>
-#include <cmath>
-#include <vector>
-#include <cstdlib>
+hidScanInput();
 
+u64 keys = hidKeysHeld(CONTROLLER_P1_AUTO);
+
+if (keys & KEY_DLEFT) {
+    playerX -= 6;
+}
+
+if (keys & KEY_DRIGHT) {
+    playerX += 6;
+}
 struct Platform {
     float x, y;
     int w, h;
