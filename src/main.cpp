@@ -56,13 +56,22 @@ int main(int argc, char* argv[]) {
                 running = false;
         }
 
-        const Uint8* keys = SDL_GetKeyboardState(NULL);
+        
+if (keys[SDL_SCANCODE_LEFT])
+    playerX -= 6;
 
-        if (keys[SDL_SCANCODE_LEFT])
-            playerX -= 6;
+if (keys[SDL_SCANCODE_RIGHT])
+    playerX += 6;
+hidScanInput();
 
-        if (keys[SDL_SCANCODE_RIGHT])
-            playerX += 6;
+u64 keys = hidKeysHeld(CONTROLLER_P1_AUTO);
+
+if (keys & KEY_DLEFT)
+    playerX -= 6;
+
+if (keys & KEY_DRIGHT)
+    playerX += 6;
+
 
         playerY += velocity;
         velocity += 0.35f;
