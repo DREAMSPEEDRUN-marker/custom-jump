@@ -37,11 +37,11 @@ include $(DEVKITPRO)/libnx/switch_rules
 #   of a homebrew executable (.nro). This is intended to be used for sysmodules.
 #   NACP building is skipped as well.
 #---------------------------------------------------------------------------------
-TARGET		:=	$(notdir $(CURDIR))
+TARGET := CUSTOM-JUMP
 BUILD		:=	build
-SOURCES		:=	source
+SOURCES := src
 DATA		:=	data
-INCLUDES	:=	include
+INCLUDES := include
 #ROMFS	:=	romfs
 
 #---------------------------------------------------------------------------------
