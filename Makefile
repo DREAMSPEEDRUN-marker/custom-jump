@@ -49,10 +49,10 @@ INCLUDES := include
 #---------------------------------------------------------------------------------
 ARCH	:=	-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 
-CFLAGS += -D__SWITCH__ $(INCLUDES) `sdl2-config --cflags`
 
 CFLAGS	+=	-D__SWITCH__ $(INCLUDES) `sdl2-config --cflags`
 
+CFLAGS += $(INCLUDE) -D__SWITCH__ `sdl2-config --cflags`
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 
 ASFLAGS	:=	-g $(ARCH)
